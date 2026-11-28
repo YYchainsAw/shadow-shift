@@ -53,7 +53,7 @@ We interpreted **SHIFT** on three intertwined levels: shifting your character be
 | Input | Action |
 | --- | --- |
 | `A` / `D` | Move left or right |
-| `W` | Jump |
+| `Space` | Jump |
 | `Left Shift` | Switch between Physical and Shadow *(feet must be lit to enter Shadow)* |
 | Hold & drag Left Mouse | Slide the active spotlight along its rail |
 | Hold Right Mouse | Aim the spotlight beam at the cursor |

@@ -246,7 +246,7 @@ namespace ShadowShift
                     movement -= 1f;
                 if (keyboard.dKey.isPressed)
                     movement += 1f;
-                if (keyboard.wKey.wasPressedThisFrame)
+                if (keyboard.spaceKey.wasPressedThisFrame)
                     character.RequestJump();
             }
 

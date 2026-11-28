@@ -31,7 +31,7 @@ The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables 
 | Gameplay input | Action |
 | --- | --- |
 | `A` / `D` | Move left or right |
-| `W` | Jump |
+| `Space` | Jump |
 | `Left Shift` | Request a form change |
 | Hold and drag left mouse | Slide the controlled lamp along its rail |
 | Hold right mouse | Aim the beam at the cursor |

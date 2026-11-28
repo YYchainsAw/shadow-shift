@@ -16,7 +16,7 @@ The build scene list enables `MainMenu`, `StudioLevel1`, `StudioLevel2`, and `St
 | Input | Action |
 | --- | --- |
 | `A` / `D` | Move left or right, including while operating the spotlight. |
-| `W` | Jump on a new press from the ground. |
+| `Space` | Jump on a new press from the ground. |
 | `Left Shift` | Change form. Enter Shadow while lit. A change succeeds when the destination form fits. |
 | Hold left mouse | Drag the lamp horizontally along its rail. It moves relative to the drag's starting position. |
 | Hold right mouse | Aim the beam toward the cursor. The beam keeps its aim after release. |
@@ -48,7 +48,7 @@ Under `Level Session > Environment > Geometry`, use `Platforms` for the ledges, 
 
 | Test | Expected result |
 | --- | --- |
-| Jump from the starting ledge and press `W` again before landing. | The character can steer in the air and cannot jump again until grounded. |
+| Jump from the starting ledge and press `Space` again before landing. | The character can steer in the air and cannot jump again until grounded. |
 | Hold left mouse while walking and drag past both rail ends. | The character keeps moving. The lamp starts from its current position, moves horizontally, and stops at the rail ends. |
 | Aim with right mouse, then release and move the cursor. | The cone pivots at the lamp while the button is held and keeps its aim on release. |
 | Walk into the middle blue wall as Physical. Bring the light to the character, press `Left Shift`, walk inside, and try switching back. | Physical is blocked by the wall. Shadow passes through it. The shift back is rejected while the character overlaps the wall. |
@@ -75,7 +75,7 @@ Instead of a top-left text box, guidance is diegetic:
 - **Stage checkpoints** preserve already-pressed switches on automatic 0.5s retry (including pre-break lower-floor falls in Stage 3). Press `R` for a full stage reset.
 
 ### Stage 1 (`StudioLevel1`) — Light & Form
-1. Walk right (`A`/`D`) and jump (`W`) up the starter step.
+1. Walk right (`A`/`D`) and jump (`Space`) up the starter step.
 2. Aim the spotlight at your feet (`Right Mouse`) and press `Left Shift` to pass the first blue gate as Shadow.
 3. Hold `Left Mouse` to drag the spotlight right along its rail while staying in Shadow through the three closely spaced blue gates.
 4. Once clear of the third blue gate, press `Left Shift` to return to Physical, walk through the violet barrier, and enter the lit exit. Choose **Next level** to continue.
