@@ -1826,6 +1826,7 @@ GameObject:
   - component: {fileID: 782016002}
   - component: {fileID: 782016003}
   - component: {fileID: 782016004}
+  - component: {fileID: 2130000001}
   m_Layer: 0
   m_Name: Level Session
   m_TagString: Untagged
@@ -1884,6 +1885,7 @@ MonoBehaviour:
   shadowSwitch: {fileID: 0}
   breakableFloor: {fileID: 0}
   battery: {fileID: 0}
+  introController: {fileID: 2130000001}
   shadowGracePeriod: 1
   followCharacter: 0
   cameraLookAhead: 0
@@ -5255,6 +5257,27 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &2130000001
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 782016001}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3ea88a30a0924be59111f05a64805c94, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::ShadowShift.StageIntroController
+  veilShader: {fileID: 4800000, guid: c1fb37bb8568481884020bef764b38d7, type: 3}
+  veilColor: {r: 0.02, g: 0.02, b: 0.06, a: 1}
+  blackoutDuration: 0.15
+  lampIgniteDuration: 0.15
+  holdDuration: 0.35
+  sceneRevealDuration: 0.85
+  lampOnSound: {fileID: 8300000, guid: da3e5a8cfdb75748adee20f1b7754dc5, type: 3}
+  lampOnVolume: 0.45
+  veilSortingOrder: 50
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

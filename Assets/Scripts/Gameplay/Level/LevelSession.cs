@@ -31,6 +31,7 @@ namespace ShadowShift
         [SerializeField] private ShadowWalkwaySwitch shadowSwitch;
         [SerializeField] private BreakableFloor breakableFloor;
         [SerializeField] private LightBattery battery;
+        [SerializeField] private StageIntroController introController;
         [SerializeField, Min(0.01f)] private float shadowGracePeriod = 1f;
         [SerializeField] private bool followCharacter = true;
         [SerializeField] private float cameraLookAhead = 2f;
@@ -78,6 +79,9 @@ namespace ShadowShift
         internal float? ShadowTimeRemaining => form != null && form.IsOutsideLight ? form.TimeRemaining : null;
         internal ShiftRejection ActiveShiftRejection => shiftRejectionTimeRemaining > 0f ? shiftRejection : ShiftRejection.None;
         internal bool PausePressed => Keyboard.current?.escapeKey.wasPressedThisFrame == true;
+        internal bool IsIntroActive => introController != null && introController.IsPlaying;
+        internal Camera ViewCamera => viewCamera;
+        internal SpotlightRail PrimarySpotlight => spotlight;
 
         private void Start()
         {
@@ -91,10 +95,20 @@ namespace ShadowShift
             CompletedState = new LevelCompletedState(this);
             StateMachine.Initialize(PlayingState);
             RestartLevel();
+            if (introController == null)
+                introController = GetComponent<StageIntroController>();
+            if (introController != null)
+                introController.BeginIntro(this);
         }
 
         private void Update()
         {
+            if (IsIntroActive)
+            {
+                character.StopSteering();
+                return;
+            }
+
             if (Keyboard.current?.rKey.wasPressedThisFrame == true)
             {
                 RestartLevel();
@@ -227,6 +241,8 @@ namespace ShadowShift
                 || (breakableFloor != null && breakableFloor.IsBroken)
                 || (battery != null && battery.ChargeProgress > 0f);
         }
+
+        internal void PlayIntroSound(AudioClip clip, float volumeScale = 1f) => PlaySound(clip, volumeScale);
 
         private void PlaySound(AudioClip clip, float volumeScale = 1f)
         {

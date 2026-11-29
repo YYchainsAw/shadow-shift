@@ -3,6 +3,7 @@ Shader "ShadowShift/Spotlight Beam"
     Properties
     {
         _Color ("Beam Tint", Color) = (1, 0.78, 0.39, 0.28)
+        [HideInInspector] _StencilWriteMask ("Stencil Write Mask", Float) = 0
     }
 
     SubShader
@@ -14,6 +15,14 @@ Shader "ShadowShift/Spotlight Beam"
             Blend SrcAlpha OneMinusSrcAlpha
             ZWrite Off
             Cull Off
+
+            Stencil
+            {
+                Ref 1
+                WriteMask [_StencilWriteMask]
+                Comp Always
+                Pass Replace
+            }
 
             HLSLPROGRAM
             #pragma vertex Vertex

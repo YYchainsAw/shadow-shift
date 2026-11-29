@@ -9,6 +9,7 @@ namespace ShadowShift
     {
         private const float BeamEdgeTolerance = 0.00001f;
         private const float SurfaceContactTolerance = 0.02f;
+        private static readonly int StencilWriteMaskId = Shader.PropertyToID("_StencilWriteMask");
 
         [SerializeField] private Camera viewCamera;
         [SerializeField] private Transform leftEndpoint;
@@ -49,6 +50,7 @@ namespace ShadowShift
         public float BeamLength { get; private set; }
         public float BeamHalfWidth => BeamLength * beamSlope;
         internal bool IsPowered { get; private set; } = true;
+        internal Transform Carriage => carriage;
         private bool HasOccluders => beamOccluders != null && beamOccluders.Length > 0;
         private Transform BeamOrigin => beamOrigin != null ? beamOrigin : transform;
 
@@ -110,6 +112,24 @@ namespace ShadowShift
             IsPowered = powered;
             if (beamRenderer != null)
                 beamRenderer.enabled = powered;
+            if (powered && HasOccluders && BeamLength > 0f)
+                UpdateBeamMesh();
+        }
+
+        internal void SetBeamStencilWrite(bool enabled)
+        {
+            if (beamMaterial != null)
+                beamMaterial.SetFloat(StencilWriteMaskId, enabled ? 255f : 0f);
+        }
+
+        internal void SetBeamIntensity(float factor)
+        {
+            if (beamMaterial == null)
+                return;
+
+            Color color = beamTint;
+            color.a *= Mathf.Clamp01(factor);
+            beamMaterial.color = color;
         }
 
         public void BeginControl(Vector2 pointerScreenPosition)
