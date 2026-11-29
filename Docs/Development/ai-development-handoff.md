@@ -1,6 +1,6 @@
 # shadowshift development handoff
 
-Snapshot updated on 26 November 2026. The project is a Unity 2D puzzle platformer set in an abandoned film studio, built for Game Off 2026. The player moves and aims a spotlight while switching between Physical and Shadow across four progressive studio stages (`StudioLevel1Move`, `StudioLevel1`, `StudioLevel2`, and `StudioDemo`).
+Snapshot updated on 26 November 2026. The project is a Unity 2D puzzle platformer set in an abandoned film studio, built for Game Off 2026. The player moves and aims a spotlight while switching between Physical and Shadow across four progressive studio stages (`Level01`, `Level02`, `Level03`, and `Level04`).
 
 ## Start here
 
@@ -16,10 +16,10 @@ git lfs fsck --objects HEAD
 ```
 
 1. Open the repository in **Unity 6000.3.10f1**. The project uses URP 2D, uGUI, and Input System only. Check the [Unity version](../../ProjectSettings/ProjectVersion.txt) and [package manifest](../../Packages/manifest.json).
-2. Open [MainMenu.unity](../../Assets/Scenes/MainMenu.unity), set Game view to **16:9**, and enter Play Mode. Choose **Play** → **1**, **2**, **3**, or **4**. Open [StudioLevel1Move.unity](../../Assets/Scenes/StudioLevel1Move.unity), [StudioLevel1.unity](../../Assets/Scenes/StudioLevel1.unity), [StudioLevel2.unity](../../Assets/Scenes/StudioLevel2.unity), or [StudioDemo.unity](../../Assets/Scenes/StudioDemo.unity) directly when iterating on gameplay.
-3. Follow the [four-stage walkthrough](first-playable.md#studio-demo-route) for a full manual playthrough. The earlier sections of that document cover the legacy `ShadowShift` greybox.
+2. Open [MainMenu.unity](../../Assets/Scenes/MainMenu.unity), set Game view to **16:9**, and enter Play Mode. Choose **Play** → **1**, **2**, **3**, or **4**. Open [Level01.unity](../../Assets/Scenes/Level01.unity), [Level02.unity](../../Assets/Scenes/Level02.unity), [Level03.unity](../../Assets/Scenes/Level03.unity), or [Level04.unity](../../Assets/Scenes/Level04.unity) directly when iterating on gameplay.
+3. Follow the [four-stage walkthrough](first-playable.md#studio-demo-route) for a full manual playthrough. The earlier sections of that document cover the historical `ShadowShift` greybox.
 
-The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables `MainMenu` (0), `StudioLevel1Move` (1), `StudioLevel1` (2), `StudioLevel2` (3), and `StudioDemo` (4). `ShadowShift` remains listed (disabled) as a legacy greybox. `01_Level_Start` is a separate scale and art sample.
+The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables `MainMenu` (0), `Level01` (1), `Level02` (2), `Level03` (3), and `Level04` (4). Legacy prototype scenes (`ShadowShift` and `01_Level_Start`) were removed from `Assets/Scenes/`.
 
 ## Player-facing behavior
 
@@ -40,10 +40,10 @@ The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables 
 
 ## Four-stage progression and rules
 
-- **Stage 1 (`StudioLevel1Move`) — Move & Jump**: Fixed-frame movement onboarding (`x ∈ [0, 22]`) with progressive callouts for `A / D  Move` and `Space  Jump` over a central studio obstacle.
-- **Stage 2 (`StudioLevel1`) — Light & Form**: Compact fixed-frame onboarding (`x ∈ [0, 22]`) teaching `Shift  Switch Form`, beam-edge Shadow failure, and failure-gated `LMB Drag Lamp / RMB Aim` across the three blue gates before returning to Physical for the violet barrier.
-- **Stage 3 (`StudioLevel2`) — Wind & Conduit**: Two-tier fixed-frame room (`x ∈ [0, 26]`) introducing permanent circuit wires (`CircuitWire`), rotating fan rotors, and ordered checkpoints (`LevelCheckpoint`). Step on the green switch as Physical to power the fan, cross the blue wall as Shadow to press the violet switch and enable the upper walkway, then ride the lit updraft up and right to the exit.
-- **Stage 4 (`StudioDemo`) — Shatter & Charge**: Full-hall finale (`x ∈ [-2, 31]`) refactored into a forward-flowing route:
+- **Stage 1 (`Level01`) — Move & Jump**: Fixed-frame movement onboarding (`x ∈ [0, 22]`) with progressive callouts for `A / D  Move` and `Space  Jump` over a central studio obstacle.
+- **Stage 2 (`Level02`) — Light & Form**: Compact fixed-frame onboarding (`x ∈ [0, 22]`) teaching `Shift  Switch Form`, beam-edge Shadow failure, and failure-gated `LMB Drag Lamp / RMB Aim` across the three blue gates before returning to Physical for the violet barrier.
+- **Stage 3 (`Level03`) — Wind & Conduit**: Two-tier fixed-frame room (`x ∈ [0, 26]`) introducing permanent circuit wires (`CircuitWire`), rotating fan rotors, and ordered checkpoints (`LevelCheckpoint`). Step on the green switch as Physical to power the fan, cross the blue wall as Shadow to press the violet switch and enable the upper walkway, then ride the lit updraft up and right to the exit.
+- **Stage 4 (`Level04`) — Shatter & Charge**: Full-hall finale (`x ∈ [-2, 31]`) refactored into a forward-flowing route:
   1. From the upper-left platform, light your feet, shift to Shadow through the blue wall, and step on the violet switch to enable the upper walkway.
   2. Drop right onto the cracked vault deck, shift to Physical through the purple wall, and step on the green fan switch right beside the updraft.
   3. Cover the updraft with lamp 1, shift to Shadow, rise onto the upper walkway, and walk left directly over the cracked floor.

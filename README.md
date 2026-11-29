@@ -42,10 +42,10 @@ We interpreted **SHIFT** on three intertwined levels: shifting your character be
 
 ### Four Progressive Soundstages
 
-1. **Stage 1 · Move & Jump** (`StudioLevel1Move`) — Grounded movement and `Space` jumping over a central studio obstacle with progressive keycap hints.
-2. **Stage 2 · Light & Form** (`StudioLevel1`) — Compact onboarding room introducing form shifting through blue barriers, beam-edge failure, dragging/aiming the spotlight along its rail, and returning to Physical for violet barriers.
-3. **Stage 3 · Wind & Conduit** (`StudioLevel2`) — Two-tier room pairing Physical/Shadow color-coded switches with permanent circuit wires, rotating fan updrafts, and stage checkpoints.
-4. **Stage 4 · Shatter & Charge** (`StudioDemo`) — Full-hall finale combining switches, wind ascent, high-impact floor breaking, light occlusion, 1.25 s accumulated battery charging, and automatic relay spotlight handoff to reach the exit.
+1. **Stage 1 · Move & Jump** (`Level01`) — Grounded movement and `Space` jumping over a central studio obstacle with progressive keycap hints.
+2. **Stage 2 · Light & Form** (`Level02`) — Compact onboarding room introducing form shifting through blue barriers, beam-edge failure, dragging/aiming the spotlight along its rail, and returning to Physical for violet barriers.
+3. **Stage 3 · Wind & Conduit** (`Level03`) — Two-tier room pairing Physical/Shadow color-coded switches with permanent circuit wires, rotating fan updrafts, and stage checkpoints.
+4. **Stage 4 · Shatter & Charge** (`Level04`) — Full-hall finale combining switches, wind ascent, high-impact floor breaking, light occlusion, 1.25 s accumulated battery charging, and automatic relay spotlight handoff to reach the exit.
 
 ---
 
@@ -78,7 +78,7 @@ git lfs pull
 2. Open [`Assets/Scenes/MainMenu.unity`](Assets/Scenes/MainMenu.unity).
 3. Set the Game view aspect ratio to **16:9**, enter Play Mode, and click **Play** to choose Stage **1**, **2**, **3**, or **4**.
 
-You can also open [`StudioLevel1Move.unity`](Assets/Scenes/StudioLevel1Move.unity), [`StudioLevel1.unity`](Assets/Scenes/StudioLevel1.unity), [`StudioLevel2.unity`](Assets/Scenes/StudioLevel2.unity), or [`StudioDemo.unity`](Assets/Scenes/StudioDemo.unity) directly. See the [stage walkthrough and development docs](Docs/Development/first-playable.md#studio-demo-route) for architecture and route details.
+You can also open [`Level01.unity`](Assets/Scenes/Level01.unity), [`Level02.unity`](Assets/Scenes/Level02.unity), [`Level03.unity`](Assets/Scenes/Level03.unity), or [`Level04.unity`](Assets/Scenes/Level04.unity) directly. See the [stage walkthrough and development docs](Docs/Development/first-playable.md#studio-demo-route) for architecture and route details.
 
 ---
 

@@ -1697,7 +1697,7 @@ MonoBehaviour:
   mainMenuButton: {fileID: 874602338}
   restartLabel: {fileID: 2141959289}
   levelLabel: "Stage 1 \xB7 Move & Jump"
-  nextLevelScene: Assets/Scenes/StudioLevel1.unity
+  nextLevelScene: Assets/Scenes/Level02.unity
 --- !u!225 &671782161
 CanvasGroup:
   m_ObjectHideFlags: 0

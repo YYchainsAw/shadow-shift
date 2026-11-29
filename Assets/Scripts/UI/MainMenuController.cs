@@ -7,10 +7,10 @@ namespace ShadowShift
 {
     public sealed class MainMenuController : MonoBehaviour, ICancelHandler
     {
-        public const string Level1Scene = "Assets/Scenes/StudioLevel1Move.unity";
-        public const string Level2Scene = "Assets/Scenes/StudioLevel1.unity";
-        public const string Level3Scene = "Assets/Scenes/StudioLevel2.unity";
-        public const string Level4Scene = "Assets/Scenes/StudioDemo.unity";
+        public const string Level1Scene = "Assets/Scenes/Level01.unity";
+        public const string Level2Scene = "Assets/Scenes/Level02.unity";
+        public const string Level3Scene = "Assets/Scenes/Level03.unity";
+        public const string Level4Scene = "Assets/Scenes/Level04.unity";
         private static readonly Color ShadowTint = new Color32(183, 161, 194, 255);
 
         [SerializeField] private CanvasGroup home;
