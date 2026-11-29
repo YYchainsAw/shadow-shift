@@ -1781,6 +1781,9 @@ MonoBehaviour:
   minimumY: -7.02
   maximumY: 7.02
   riseSpeed: 2.6
+  fanRotor: {fileID: 1066130438}
+  fanSpinSpeed: -540
+  fanSpinUpDuration: 0.35
 --- !u!1 &479346986
 GameObject:
   m_ObjectHideFlags: 0

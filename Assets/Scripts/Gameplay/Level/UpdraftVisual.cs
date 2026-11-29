@@ -13,12 +13,17 @@ namespace ShadowShift
         [SerializeField] private float minimumY = -7.1f;
         [SerializeField] private float maximumY = 7.1f;
         [SerializeField, Min(0.01f)] private float riseSpeed = 2.6f;
+        [SerializeField] private Transform fanRotor;
+        [SerializeField] private float fanSpinSpeed = -540f;
+        [SerializeField, Min(0.01f)] private float fanSpinUpDuration = 0.35f;
 
         private List<Arrow> arrowVisuals;
         private float distance;
+        private float currentSpinRatio;
 
         private void OnEnable()
         {
+            currentSpinRatio = 0f;
             if (arrowVisuals != null)
                 return;
 
@@ -34,6 +39,12 @@ namespace ShadowShift
         {
             if (levelSession != null && levelSession.StateMachine.CurrentState is not LevelPlayingState)
                 return;
+
+            if (fanRotor != null)
+            {
+                currentSpinRatio = Mathf.MoveTowards(currentSpinRatio, 1f, Time.deltaTime / fanSpinUpDuration);
+                fanRotor.Rotate(0f, 0f, fanSpinSpeed * currentSpinRatio * Time.deltaTime, Space.Self);
+            }
 
             float height = maximumY - minimumY;
             if (height <= 0f)
@@ -52,6 +63,7 @@ namespace ShadowShift
 
         private void OnDisable()
         {
+            currentSpinRatio = 0f;
             distance = 0f;
             foreach (Arrow arrow in arrowVisuals)
                 arrow.SetVisual(arrow.InitialY, 1f);
