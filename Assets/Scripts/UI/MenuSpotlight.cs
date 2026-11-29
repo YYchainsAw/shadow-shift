@@ -12,6 +12,8 @@ namespace ShadowShift
         [SerializeField] private RectTransform lamp;
 
         private float progress;
+        private float backdropDarkness;
+        private bool beamEnabled = true;
 
         public void SetProgress(float value)
         {
@@ -20,11 +22,30 @@ namespace ShadowShift
             SetVerticesDirty();
         }
 
+        public void SetBackdropDarkness(float value)
+        {
+            backdropDarkness = Mathf.Clamp01(value);
+            SetVerticesDirty();
+        }
+
+        public void SetBeamEnabled(bool enabled)
+        {
+            beamEnabled = enabled;
+            SetVerticesDirty();
+        }
+
         protected override void OnPopulateMesh(VertexHelper mesh)
         {
             mesh.Clear();
             AddBackdropGrade(mesh);
-            if (lamp == null)
+            if (backdropDarkness > 0.001f)
+            {
+                Rect rect = GetPixelAdjustedRect();
+                Color32 dark = WithAlpha(StageTransition.DarkColor, backdropDarkness);
+                AddQuad(mesh, rect.min, new Vector2(rect.xMin, rect.yMax), rect.max, new Vector2(rect.xMax, rect.yMin),
+                    dark, dark, dark, dark);
+            }
+            if (lamp == null || !beamEnabled)
                 return;
 
             Rect lampRect = lamp.rect;

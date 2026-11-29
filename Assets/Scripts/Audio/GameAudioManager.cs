@@ -19,8 +19,13 @@ namespace ShadowShift
         [SerializeField] private AudioClip buttonClickClip;
         [SerializeField, Range(0f, 1f)] private float buttonClickVolume = 0.8f;
 
+        [Header("Transition Sound Effects")]
+        [SerializeField] private AudioClip lampSwitchClip;
+        [SerializeField, Range(0f, 1f)] private float lampSwitchVolume = 0.45f;
+
         private AudioSource bgmSource;
         private AudioSource uiSource;
+        private AudioSource sfxSource;
         private float lastHoverTime = -1f;
 
         public static GameAudioManager Instance { get; private set; }
@@ -37,6 +42,12 @@ namespace ShadowShift
                 Instance.PlayClickInternal();
         }
 
+        public static void PlayLampSwitch(float pitch = 1f, float volumeScale = 1f)
+        {
+            if (Instance != null)
+                Instance.PlayLampSwitchInternal(pitch, volumeScale);
+        }
+
         private void Awake()
         {
             if (Instance != null && Instance != this)
@@ -50,6 +61,7 @@ namespace ShadowShift
 
             bgmSource = CreateAudioSource("BGM Source");
             uiSource = CreateAudioSource("UI Audio Source");
+            sfxSource = CreateAudioSource("Lamp Switch Source");
 
             if (bgmClip != null)
             {
@@ -130,6 +142,15 @@ namespace ShadowShift
                 return;
 
             uiSource.PlayOneShot(buttonClickClip, buttonClickVolume);
+        }
+
+        private void PlayLampSwitchInternal(float pitch, float volumeScale)
+        {
+            if (lampSwitchClip == null || sfxSource == null)
+                return;
+
+            sfxSource.pitch = pitch;
+            sfxSource.PlayOneShot(lampSwitchClip, lampSwitchVolume * Mathf.Clamp01(volumeScale));
         }
     }
 }

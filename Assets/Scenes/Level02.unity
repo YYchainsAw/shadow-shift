@@ -5703,6 +5703,8 @@ MonoBehaviour:
   buttonHoverVolume: 0.7
   buttonClickClip: {fileID: 8300000, guid: 70f165d0e4e1c244ba21abf59a2b6455, type: 3}
   buttonClickVolume: 0.8
+  lampSwitchClip: {fileID: 8300000, guid: da3e5a8cfdb75748adee20f1b7754dc5, type: 3}
+  lampSwitchVolume: 0.45
 --- !u!1 &2141959288
 GameObject:
   m_ObjectHideFlags: 0
@@ -5834,6 +5836,9 @@ MonoBehaviour:
   lampOnSound: {fileID: 8300000, guid: da3e5a8cfdb75748adee20f1b7754dc5, type: 3}
   lampOnVolume: 0.45
   veilSortingOrder: 50
+  outroFadeDuration: 0.55
+  outroHoldBeforeOff: 0.15
+  outroDarkHoldDuration: 1
 --- !u!1660057539 &9223372036854775807
 SceneRoots:
   m_ObjectHideFlags: 0

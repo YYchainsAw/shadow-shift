@@ -79,9 +79,10 @@ namespace ShadowShift
         internal float? ShadowTimeRemaining => form != null && form.IsOutsideLight ? form.TimeRemaining : null;
         internal ShiftRejection ActiveShiftRejection => shiftRejectionTimeRemaining > 0f ? shiftRejection : ShiftRejection.None;
         internal bool PausePressed => Keyboard.current?.escapeKey.wasPressedThisFrame == true;
-        internal bool IsIntroActive => introController != null && introController.IsPlaying;
+        internal bool IsIntroActive => introController != null && introController.IsBusy;
         internal Camera ViewCamera => viewCamera;
         internal SpotlightRail PrimarySpotlight => spotlight;
+        internal SpotlightRail ActiveSpotlight => ControlsNextSpotlight ? nextSpotlight : spotlight;
 
         private void Start()
         {
@@ -243,6 +244,17 @@ namespace ShadowShift
         }
 
         internal void PlayIntroSound(AudioClip clip, float volumeScale = 1f) => PlaySound(clip, volumeScale);
+
+        internal void BeginNextLevelTransition(string nextScenePath, CanvasGroup completionPanel)
+        {
+            if (introController == null)
+                introController = GetComponent<StageIntroController>();
+
+            if (introController != null)
+                introController.BeginOutro(this, completionPanel, nextScenePath);
+            else
+                StageTransition.TransitionToScene(nextScenePath, 1f);
+        }
 
         private void PlaySound(AudioClip clip, float volumeScale = 1f)
         {

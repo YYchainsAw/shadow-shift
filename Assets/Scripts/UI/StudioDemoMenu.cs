@@ -84,8 +84,9 @@ namespace ShadowShift
 
             loadingMenu = true;
             panel.interactable = false;
-            level.enabled = false;
-            SceneManager.LoadSceneAsync(nextLevelScene);
+            panel.blocksRaycasts = false;
+            EventSystem.current?.SetSelectedGameObject(null);
+            level.BeginNextLevelTransition(nextLevelScene, panel);
         }
 
         public void RestartLevel()

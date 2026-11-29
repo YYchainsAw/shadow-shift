@@ -1,6 +1,6 @@
+using System.Collections;
 using UnityEngine;
 using UnityEngine.EventSystems;
-using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 namespace ShadowShift
@@ -28,6 +28,9 @@ namespace ShadowShift
         [SerializeField] private MenuSpotlight spotlight;
         [SerializeField] private Image protagonist;
         [SerializeField, Min(0.05f)] private float transitionDuration = 0.7f;
+        [SerializeField, Min(0.05f)] private float levelFadeOutDuration = 0.55f;
+        [SerializeField, Min(0f)] private float lampOffDelay = 0.15f;
+        [SerializeField, Min(0f)] private float darkHoldDuration = 1f;
 
         private CanvasGroup activePage;
         private CanvasGroup destination;
@@ -119,7 +122,38 @@ namespace ShadowShift
 
             loadingLevel = true;
             SetInputEnabled(levelSelect, false);
-            SceneManager.LoadSceneAsync(scenePath);
+            EventSystem.current?.SetSelectedGameObject(null);
+            StartCoroutine(EnterLevelRoutine(scenePath));
+        }
+
+        private IEnumerator EnterLevelRoutine(string scenePath)
+        {
+            Color startProtagonistColor = protagonist.color;
+            float startLevelSelectAlpha = levelSelect.alpha;
+            float elapsed = 0f;
+
+            while (elapsed < levelFadeOutDuration)
+            {
+                elapsed += Time.unscaledDeltaTime;
+                float t = Mathf.Clamp01(elapsed / levelFadeOutDuration);
+                float smooth = Mathf.SmoothStep(0f, 1f, t);
+
+                levelSelect.alpha = Mathf.Lerp(startLevelSelectAlpha, 0f, Mathf.Clamp01(t / 0.65f));
+                spotlight.SetBackdropDarkness(smooth);
+                protagonist.color = Color.Lerp(startProtagonistColor, StageTransition.DarkColor, smooth);
+                yield return null;
+            }
+
+            levelSelect.alpha = 0f;
+            spotlight.SetBackdropDarkness(1f);
+            protagonist.color = StageTransition.DarkColor;
+
+            if (lampOffDelay > 0f)
+                yield return new WaitForSecondsRealtime(lampOffDelay);
+
+            spotlight.SetBeamEnabled(false);
+            GameAudioManager.PlayLampSwitch(pitch: 0.88f);
+            StageTransition.TransitionToScene(scenePath, darkHoldDuration);
         }
 
         private void Update()
