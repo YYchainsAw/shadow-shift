@@ -15,6 +15,8 @@ namespace ShadowShift
         [SerializeField] private Transform rightEndpoint;
         [SerializeField, Tooltip("Optional rail slider visual that translates horizontally with the spotlight.")]
         private Transform carriage;
+        [SerializeField, Tooltip("Optional child transform where the light cone starts (e.g. inside the lamp hood above the lens). Defaults to this transform.")]
+        private Transform beamOrigin;
         [SerializeField] private Shader beamShader;
         [SerializeField] private Color beamTint = new Color(1f, 0.78f, 0.39f, 0.28f);
         [SerializeField, Min(0.01f)] private float beamLength = 9f;
@@ -48,6 +50,7 @@ namespace ShadowShift
         public float BeamHalfWidth => BeamLength * beamSlope;
         internal bool IsPowered { get; private set; } = true;
         private bool HasOccluders => beamOccluders != null && beamOccluders.Length > 0;
+        private Transform BeamOrigin => beamOrigin != null ? beamOrigin : transform;
 
         private void Awake()
         {
@@ -80,7 +83,7 @@ namespace ShadowShift
         private void CreateBeam()
         {
             GameObject beam = new GameObject("Light Footprint", typeof(MeshFilter), typeof(MeshRenderer));
-            beam.transform.SetParent(transform, false);
+            beam.transform.SetParent(BeamOrigin, false);
 
             beamMesh = new Mesh { name = "Spotlight Cone" };
             if (HasOccluders)
@@ -150,7 +153,9 @@ namespace ShadowShift
             if (!IsPowered)
                 return false;
 
-            Vector3 local = transform.InverseTransformPoint(new Vector3(worldPosition.x, worldPosition.y, WorldPosition.z));
+            Transform origin = BeamOrigin;
+            Vector3 originPosition = origin.position;
+            Vector3 local = origin.InverseTransformPoint(new Vector3(worldPosition.x, worldPosition.y, originPosition.z));
             float depth = -local.y;
             bool inBeam = depth >= -BeamEdgeTolerance && depth <= BeamLength + BeamEdgeTolerance
                 && Mathf.Abs(local.x) <= depth * beamSlope + BeamEdgeTolerance;
@@ -168,7 +173,7 @@ namespace ShadowShift
 
             Vector2 ray = new Vector2(local.x / depth, -1f);
             // A player's feet may overlap the face of the platform they are standing on.
-            float contactDepth = SurfaceContactTolerance * depth / Vector2.Distance(worldPosition, WorldPosition);
+            float contactDepth = SurfaceContactTolerance * depth / Vector2.Distance(worldPosition, originPosition);
             return FindNearestEdge(ray, depth - contactDepth) == 0;
         }
 
@@ -206,7 +211,7 @@ namespace ShadowShift
         private bool CollectBeamEdges()
         {
             // Reuse the edges while the lamp pose and the set of active occluders are unchanged.
-            Matrix4x4 worldToBeam = transform.worldToLocalMatrix;
+            Matrix4x4 worldToBeam = BeamOrigin.worldToLocalMatrix;
             int occluderMask = GetActiveOccluderMask();
             if (edgesCached && occluderMask >= 0 && occluderMask == cachedOccluderMask && worldToBeam == cachedWorldToBeam)
                 return cachedEdgesValid;
