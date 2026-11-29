@@ -3502,7 +3502,7 @@ MonoBehaviour:
   restartButton: {fileID: 560323840}
   mainMenuButton: {fileID: 874602338}
   restartLabel: {fileID: 2141959289}
-  levelLabel: "Stage 3 \xB7 Shatter & Charge"
+  levelLabel: "Stage 4 \xB7 Shatter & Charge"
   nextLevelScene: 
 --- !u!225 &671782161
 CanvasGroup:

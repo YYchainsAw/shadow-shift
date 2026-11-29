@@ -7,9 +7,10 @@ namespace ShadowShift
 {
     public sealed class MainMenuController : MonoBehaviour, ICancelHandler
     {
-        public const string Level1Scene = "Assets/Scenes/StudioLevel1.unity";
-        public const string Level2Scene = "Assets/Scenes/StudioLevel2.unity";
-        public const string Level3Scene = "Assets/Scenes/StudioDemo.unity";
+        public const string Level1Scene = "Assets/Scenes/StudioLevel1Move.unity";
+        public const string Level2Scene = "Assets/Scenes/StudioLevel1.unity";
+        public const string Level3Scene = "Assets/Scenes/StudioLevel2.unity";
+        public const string Level4Scene = "Assets/Scenes/StudioDemo.unity";
         private static readonly Color ShadowTint = new Color32(183, 161, 194, 255);
 
         [SerializeField] private CanvasGroup home;
@@ -97,10 +98,11 @@ namespace ShadowShift
         public void OpenLevel1() => OpenLevel(Level1Scene, 1);
         public void OpenLevel2() => OpenLevel(Level2Scene, 2);
         public void OpenLevel3() => OpenLevel(Level3Scene, 3);
+        public void OpenLevel4() => OpenLevel(Level4Scene, 4);
 
         public void OpenStudioDemo()
         {
-            string target = Application.CanStreamedLevelBeLoaded(Level1Scene) ? Level1Scene : Level3Scene;
+            string target = Application.CanStreamedLevelBeLoaded(Level1Scene) ? Level1Scene : Level4Scene;
             OpenLevel(target, 1);
         }
 
