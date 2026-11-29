@@ -5450,7 +5450,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 1
     m_VerticalOverflow: 1
     m_LineSpacing: 1
-  m_Text: "Sound effects \xB7 Kenney (CC0)"
+  m_Text: "Sound effects \xB7 Kenney & SoundDino"
 --- !u!222 &1804907049
 CanvasRenderer:
   m_ObjectHideFlags: 0

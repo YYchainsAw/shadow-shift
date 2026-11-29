@@ -1,7 +1,7 @@
 # First playable level
 
 > [!NOTE]
-> The sections from **Run the test** through **Acceptance checks** describe the legacy `ShadowShift` greybox scene, kept disabled in the build list for reference. The current release progression comprises three studio stages (`StudioLevel1`, `StudioLevel2`, and `StudioDemo`). Start from `MainMenu` (build index 0) and follow the [Studio demo route](#studio-demo-route).
+> The sections from **Run the test** through **Acceptance checks** describe the legacy `ShadowShift` greybox scene, kept disabled in the build list for reference. The current release progression comprises four studio stages (`StudioLevel1Move`, `StudioLevel1`, `StudioLevel2`, and `StudioDemo`). Start from `MainMenu` (build index 0) and follow the [Studio demo route](#studio-demo-route).
 
 The current layout starts in the upper left and leads through the blue wall on the middle landing to the green fan switch and upper-right landing. The lower platforms hold the purple wall, purple switch, and cracked floor. The battery marker is below the cracked floor. [Level layout](../Design/first-playable-greybox.drawio.svg)
 
@@ -11,7 +11,7 @@ The current layout starts in the upper left and leads through the blue wall on t
 2. Set the Game view to **16:9**, enter Play mode, and focus the Game view.
 3. Use the controls below.
 
-The build scene list enables `MainMenu`, `StudioLevel1`, `StudioLevel2`, and `StudioDemo`, with `ShadowShift` disabled.
+The build scene list enables `MainMenu`, `StudioLevel1Move`, `StudioLevel1`, `StudioLevel2`, and `StudioDemo`, with `ShadowShift` disabled.
 
 | Input | Action |
 | --- | --- |
@@ -65,7 +65,7 @@ Record whether players can move, jump, and aim comfortably at the same time, and
 
 ## Studio demo route
 
-Start from [MainMenu.unity](../../Assets/Scenes/MainMenu.unity) (**Play** → **1**, **2**, or **3**) or open [StudioLevel1.unity](../../Assets/Scenes/StudioLevel1.unity), [StudioLevel2.unity](../../Assets/Scenes/StudioLevel2.unity), and [StudioDemo.unity](../../Assets/Scenes/StudioDemo.unity) directly.
+Start from [MainMenu.unity](../../Assets/Scenes/MainMenu.unity) (**Play** → **1**, **2**, **3**, or **4**) or open [StudioLevel1Move.unity](../../Assets/Scenes/StudioLevel1Move.unity), [StudioLevel1.unity](../../Assets/Scenes/StudioLevel1.unity), [StudioLevel2.unity](../../Assets/Scenes/StudioLevel2.unity), and [StudioDemo.unity](../../Assets/Scenes/StudioDemo.unity) directly.
 
 During descent, Shadow uses 0.7× gravity and a 4.5-unit/s fall speed limit by default. Physical uses 1.4× gravity to build impact speed. A successful midair shift applies the new descent settings immediately. Jumping includes coyote time (0.10s) and landing jump buffering (0.12s).
 
@@ -74,29 +74,31 @@ Instead of a top-left text box, guidance is diegetic:
 - **Circuit wires** connect switches and batteries directly to the mechanisms they power, lighting up and sending pulses once activated.
 - **Stage checkpoints** preserve already-pressed switches on automatic 0.5s retry (including pre-break lower-floor falls in Stage 3). Press `R` for a full stage reset.
 
-### Stage 1 (`StudioLevel1`) — Light & Form
-1. Walk right (`A`/`D`) and jump (`Space`) up the starter step.
-2. Aim the spotlight at your feet (`Right Mouse`) and press `Left Shift` to pass the first blue gate as Shadow.
-3. Hold `Left Mouse` to drag the spotlight right along its rail while staying in Shadow through the three closely spaced blue gates.
-4. Once clear of the third blue gate, press `Left Shift` to return to Physical, walk through the violet barrier, and enter the lit exit. Choose **Next level** to continue.
+### Stage 1 (`StudioLevel1Move`) — Move & Jump
+1. Walk right (`A`/`D`) to dismiss the movement callout and reveal the jump callout before the central obstacle.
+2. Jump (`Space`) over the obstacle and enter the exit. Choose **Next level** to continue.
 
-### Stage 2 (`StudioLevel2`) — Wind & Conduit
-1. Walk right on the starting platform as Physical to press the **green switch**, lighting the green wire to the fan.
+### Stage 2 (`StudioLevel1`) — Light & Form
+1. Press `Left Shift` to become Shadow under the overhead beam and cross the first blue gate (leaving the initial beam edge teaches Shadow stability failure and reveals the spotlight drag/aim callout).
+2. Hold `Left Mouse` to drag the spotlight along its rail (or `Right Mouse` to aim) while staying lit in Shadow through all three blue gates.
+3. Once clear of the third blue gate, press `Left Shift` to return to Physical, walk through the violet barrier, and enter the lit exit. Choose **Next level** to continue.
+
+### Stage 3 (`StudioLevel2`) — Wind & Conduit
+1. Walk right on the starting platform as Physical to press the **green switch**, lighting the green wire and spinning up the fan.
 2. Jump right to the middle platform, aim the spotlight at your feet, shift to Shadow through the **blue wall**, and step onto the **violet switch** to light the violet wire and solidify the upper walkway.
 3. Slide the spotlight over the fan column, hop right into the lit updraft as Shadow, rise past the upper walkway, and move right across the walkway into the exit. Choose **Next level** to continue.
 
-### Stage 3 (`StudioDemo`) — Shatter & Charge
+### Stage 4 (`StudioDemo`) — Shatter & Charge
 1. On the upper-left platform, aim lamp 1 at your feet, shift to Shadow through the blue wall, and step on the **violet switch** to enable the upper walkway.
 2. Walk off the right edge onto the cracked vault deck, shift to Physical to pass the **purple wall**, and step onto the **green switch** to start the fan right ahead.
 3. Slide lamp 1 over the updraft column, hop right into the wind, shift to Shadow, rise clear of the upper walkway, and move left onto it.
 4. Walk to the left end of the upper walkway directly over the cracked floor, shift to Physical, and drop straight down to **smash the cracked floor**.
-5. Slide lamp 1 over the broken opening and aim down at the **battery** for **1.25 seconds** total (partial charge is retained). The cyan wire powers lamp 2 and unlocks the exit.
-6. Walk right along the bottom floor to the pulsing **Lamp 2** pad to hand mouse control to lamp 2. Release held mouse buttons before starting a new gesture.
-7. Drag lamp 2 left to light your feet at the final blue gate, shift to Shadow, and enter the exit.
+5. Slide lamp 1 over the broken opening and aim down at the **battery** for **1.25 seconds** total (partial charge is retained). Once charged, the cyan wire powers lamp 2, lamp 1 powers off, and mouse control hands directly to lamp 2.
+6. Walk right along the bottom floor, use lamp 2 to light your feet at the final blue gate, shift to Shadow, and enter the exit.
 
 ### Sound effects
 
-The Studio Demo uses the following Kenney clips under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/). The project copies retain the original audio with filenames based on their in-game cues.
+The Studio Demo uses the following Kenney clips under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) plus SoundDino assets (`serene-slumber_91056`, `button-click-short-ringing-close-dry`, `notification-sound`). The project copies retain the original audio with filenames based on their in-game cues.
 
 | Cue | Original file | Source |
 | --- | --- | --- |
@@ -105,3 +107,6 @@ The Studio Demo uses the following Kenney clips under [CC0 1.0](https://creative
 | Battery fully charged | `confirmation_004.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
 | Control switches to lamp 2 | `toggle_001.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
 | Room complete | `Pizzicato jingles/jingles_PIZZI02.ogg` | [Music Jingles](https://kenney.nl/assets/music-jingles) |
+| BGM (loop with fade-out) | `serene-slumber_91056.mp3` | [SoundDino](https://sounddino.com/) |
+| Menu hover & floor switch | `button-click-short-ringing-close-dry.mp3` | [SoundDino](https://sounddino.com/) |
+| Menu click | `notification-sound.mp3` | [SoundDino](https://sounddino.com/) |

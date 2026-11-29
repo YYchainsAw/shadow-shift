@@ -1,6 +1,6 @@
 # shadowshift development handoff
 
-Snapshot updated on 26 November 2026. The project is a Unity 2D puzzle platformer set in an abandoned film studio, built for Game Off 2026. The player moves and aims a spotlight while switching between Physical and Shadow across three progressive studio stages (`StudioLevel1`, `StudioLevel2`, and `StudioDemo`).
+Snapshot updated on 26 November 2026. The project is a Unity 2D puzzle platformer set in an abandoned film studio, built for Game Off 2026. The player moves and aims a spotlight while switching between Physical and Shadow across four progressive studio stages (`StudioLevel1Move`, `StudioLevel1`, `StudioLevel2`, and `StudioDemo`).
 
 ## Start here
 
@@ -16,15 +16,15 @@ git lfs fsck --objects HEAD
 ```
 
 1. Open the repository in **Unity 6000.3.10f1**. The project uses URP 2D, uGUI, and Input System only. Check the [Unity version](../../ProjectSettings/ProjectVersion.txt) and [package manifest](../../Packages/manifest.json).
-2. Open [MainMenu.unity](../../Assets/Scenes/MainMenu.unity), set Game view to **16:9**, and enter Play Mode. Choose **Play** → **1**, **2**, or **3**. Open [StudioLevel1.unity](../../Assets/Scenes/StudioLevel1.unity), [StudioLevel2.unity](../../Assets/Scenes/StudioLevel2.unity), or [StudioDemo.unity](../../Assets/Scenes/StudioDemo.unity) directly when iterating on gameplay.
-3. Follow the [three-stage walkthrough](first-playable.md#studio-demo-route) for a full manual playthrough. The earlier sections of that document cover the legacy `ShadowShift` greybox.
+2. Open [MainMenu.unity](../../Assets/Scenes/MainMenu.unity), set Game view to **16:9**, and enter Play Mode. Choose **Play** → **1**, **2**, **3**, or **4**. Open [StudioLevel1Move.unity](../../Assets/Scenes/StudioLevel1Move.unity), [StudioLevel1.unity](../../Assets/Scenes/StudioLevel1.unity), [StudioLevel2.unity](../../Assets/Scenes/StudioLevel2.unity), or [StudioDemo.unity](../../Assets/Scenes/StudioDemo.unity) directly when iterating on gameplay.
+3. Follow the [four-stage walkthrough](first-playable.md#studio-demo-route) for a full manual playthrough. The earlier sections of that document cover the legacy `ShadowShift` greybox.
 
-The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables `MainMenu` (0), `StudioLevel1` (1), `StudioLevel2` (2), and `StudioDemo` (3). `ShadowShift` remains listed (disabled) as a legacy greybox. `01_Level_Start` is a separate scale and art sample.
+The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables `MainMenu` (0), `StudioLevel1Move` (1), `StudioLevel1` (2), `StudioLevel2` (3), and `StudioDemo` (4). `ShadowShift` remains listed (disabled) as a legacy greybox. `01_Level_Start` is a separate scale and art sample.
 
 ## Player-facing behavior
 
-- **Main menu**. Play turns the hanging lamp left, then reveals a single row of level numbers `1  2  3`, all unlocked by default for jam evaluation. Back reverses the sweep and restores the home menu.
-- **Controls, Credits, Quit**. Controls shows the real input bindings. Credits lists Game Off 2026 and Kenney audio. Quit opens a confirmation with Cancel initially selected. The editor quits Play Mode on confirmation. Standalone uses `Application.Quit()`. The WebGL code displays a close-tab instruction.
+- **Main menu**. Play turns the hanging lamp left, then reveals a single row of level numbers `1  2  3  4`, all unlocked by default for jam evaluation. Back reverses the sweep and restores the home menu.
+- **Controls, Credits, Quit**. Controls shows the real input bindings. Credits lists Game Off 2026 and Kenney & SoundDino audio. Quit opens a confirmation with Cancel initially selected. The editor quits Play Mode on confirmation. Standalone uses `Application.Quit()`. The WebGL code displays a close-tab instruction.
 - **Menu focus**. Play starts selected. Mouse movement lights only the hovered button. Pointer exit clears its highlight while retaining the selection needed for keyboard navigation. Arrow keys and Enter navigate and submit. Esc returns from menu subpages.
 - **In-game menus**. Esc pauses and resumes. The pause panel has Resume, Restart, and Main Menu. Stages 1 and 2 offer **Next level**, **Play again**, and **Main Menu** on completion; Stage 3 offers **Play again** and **Main Menu**. Entering a stage from the title screen starts a fresh session.
 
@@ -38,16 +38,17 @@ The [build scene list](../../ProjectSettings/EditorBuildSettings.asset) enables 
 | `Esc` | Pause or resume |
 | `R` | Reset the entire room |
 
-## Three-stage progression and rules
+## Four-stage progression and rules
 
-- **Stage 1 (`StudioLevel1`) — Light & Form**: Compact fixed-frame onboarding (`x ∈ [0, 22]`) with diegetic keycap callouts. Walk right, jump the starter step, aim the spotlight with right mouse and shift to Shadow through the blue colonade while dragging the lamp with left mouse, then shift back to Physical to pass the violet barrier and enter the open exit.
-- **Stage 2 (`StudioLevel2`) — Wind & Conduit**: Two-tier fixed-frame room (`x ∈ [0, 26]`) introducing permanent circuit wires (`CircuitWire`) and ordered checkpoints (`LevelCheckpoint`). Step on the green switch as Physical to power the fan, cross the blue wall as Shadow to press the violet switch and enable the upper walkway, then ride the lit updraft up and right to the exit.
-- **Stage 3 (`StudioDemo`) — Shatter & Charge**: Full-hall finale (`x ∈ [-2, 31]`) refactored into a forward-flowing route:
+- **Stage 1 (`StudioLevel1Move`) — Move & Jump**: Fixed-frame movement onboarding (`x ∈ [0, 22]`) with progressive callouts for `A / D  Move` and `Space  Jump` over a central studio obstacle.
+- **Stage 2 (`StudioLevel1`) — Light & Form**: Compact fixed-frame onboarding (`x ∈ [0, 22]`) teaching `Shift  Switch Form`, beam-edge Shadow failure, and failure-gated `LMB Drag Lamp / RMB Aim` across the three blue gates before returning to Physical for the violet barrier.
+- **Stage 3 (`StudioLevel2`) — Wind & Conduit**: Two-tier fixed-frame room (`x ∈ [0, 26]`) introducing permanent circuit wires (`CircuitWire`), rotating fan rotors, and ordered checkpoints (`LevelCheckpoint`). Step on the green switch as Physical to power the fan, cross the blue wall as Shadow to press the violet switch and enable the upper walkway, then ride the lit updraft up and right to the exit.
+- **Stage 4 (`StudioDemo`) — Shatter & Charge**: Full-hall finale (`x ∈ [-2, 31]`) refactored into a forward-flowing route:
   1. From the upper-left platform, light your feet, shift to Shadow through the blue wall, and step on the violet switch to enable the upper walkway.
   2. Drop right onto the cracked vault deck, shift to Physical through the purple wall, and step on the green fan switch right beside the updraft.
   3. Cover the updraft with lamp 1, shift to Shadow, rise onto the upper walkway, and walk left directly over the cracked floor.
-  4. Shift to Physical to smash through the cracked floor, then hold lamp 1 on the exposed battery for **1.25 seconds** of accumulated light to power lamp 2 and the exit via the cyan conduit.
-  5. Walk right to the glowing lamp 2 pad, take control of lamp 2, and cross the final blue gate as lit Shadow into the exit.
+  4. Shift to Physical to smash through the cracked floor, then hold lamp 1 on the exposed battery for **1.25 seconds** of accumulated light to power lamp 2 (and power off lamp 1 while handing control directly to lamp 2).
+  5. Walk right to the exit lamp 2 zone and cross the final blue gate as lit Shadow into the exit.
 
 All three rooms use fixed cameras (`followCharacter = false`) for stable mouse dragging and aiming, and pure in-world guidance (permanent circuit wires + overhead status badge for `Shift`, `Need Light`, `Blocked`, and Shadow stability countdown). Automatic retries respawn at the latest `LevelCheckpoint` (or lamp 2 checkpoint) while preserving solved switches, broken floor, and battery charge; `R` and menu **Restart** perform a full stage reset.
 

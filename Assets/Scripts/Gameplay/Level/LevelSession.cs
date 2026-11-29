@@ -45,6 +45,7 @@ namespace ShadowShift
         [SerializeField] private AudioClip batteryReadySound;
         [SerializeField] private AudioClip lampHandoffSound;
         [SerializeField] private AudioClip roomCompleteSound;
+        [SerializeField] private AudioClip switchPressSound;
 
         private CharacterFormController form;
         private PlayerAnimation characterAnimation;
@@ -184,6 +185,7 @@ namespace ShadowShift
             {
                 form.ApplyCollisionRules(form.IsShadow);
                 character.InvalidateGroundCache();
+                PlaySound(switchPressSound, 0.85f);
             }
 
             if (form.IsOutsideLight)
@@ -238,7 +240,10 @@ namespace ShadowShift
                 return;
 
             if (fanSwitch != null && fanSwitch.TryPress(character.Collider, form.IsShadow))
+            {
                 updraft.SetActive(true);
+                PlaySound(switchPressSound, 0.85f);
+            }
 
             character.SetUpdraft(form.IsShadow ? updraft : null, spotlight, HasLampHandoff ? nextSpotlight : null);
         }
