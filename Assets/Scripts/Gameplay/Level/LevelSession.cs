@@ -163,7 +163,11 @@ namespace ShadowShift
                 && battery.ChargeFrom(spotlight, Time.deltaTime))
             {
                 if (HasLampHandoff)
+                {
                     nextSpotlight.SetPowered(true);
+                    spotlight.SetPowered(false);
+                    spotlightInput.Select(nextSpotlight, mouse);
+                }
                 battery.SetExitPower(IsExitUnlocked);
                 PlaySound(batteryReadySound, 0.6f);
             }
@@ -310,6 +314,7 @@ namespace ShadowShift
             if (battery != null)
                 battery.ResetCharge();
             spotlight.ResetPosition();
+            spotlight.SetPowered(true);
             if (nextSpotlight != null)
             {
                 nextSpotlight.ResetPosition();
