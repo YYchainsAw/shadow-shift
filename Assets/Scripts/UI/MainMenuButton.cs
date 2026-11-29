@@ -10,9 +10,12 @@ namespace ShadowShift
 
         public override void OnPointerEnter(PointerEventData eventData)
         {
+            bool newlyEntered = !pointerInside;
             pointerInside = true;
             base.OnPointerEnter(eventData);
             FocusWithPointer(eventData);
+            if (newlyEntered && IsActive() && IsInteractable())
+                GameAudioManager.PlayButtonHover();
         }
 
         public void OnPointerMove(PointerEventData eventData)
@@ -34,14 +37,27 @@ namespace ShadowShift
             base.OnPointerExit(eventData);
         }
 
+        public override void OnPointerClick(PointerEventData eventData)
+        {
+            if (eventData.button == PointerEventData.InputButton.Left && IsActive() && IsInteractable())
+                GameAudioManager.PlayButtonClick();
+
+            base.OnPointerClick(eventData);
+        }
+
         public override void OnSelect(BaseEventData eventData)
         {
             pointerFocus = eventData is PointerEventData;
             base.OnSelect(eventData);
+            if (eventData is AxisEventData && IsActive() && IsInteractable())
+                GameAudioManager.PlayButtonHover();
         }
 
         public override void OnSubmit(BaseEventData eventData)
         {
+            if (IsActive() && IsInteractable())
+                GameAudioManager.PlayButtonClick();
+
             pointerFocus = false;
             base.OnSubmit(eventData);
         }
