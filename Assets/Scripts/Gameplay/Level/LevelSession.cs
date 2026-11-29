@@ -62,6 +62,8 @@ namespace ShadowShift
         public LevelFailedState FailedState { get; private set; }
         public LevelCompletedState CompletedState { get; private set; }
         public string StateName => StateMachine.CurrentState.Name;
+        internal int FailureCount { get; private set; }
+        internal int FullResetVersion { get; private set; }
         internal bool IsShadow => form != null && form.IsShadow;
         internal bool CanShift => canShift;
         internal bool HasLampHandoff => battery != null && nextSpotlight != null && lampHandoff != null;
@@ -289,6 +291,17 @@ namespace ShadowShift
 
         internal void RestartLevel()
         {
+            RestartLevelInternal(true);
+        }
+
+        private void RestartLevelInternal(bool resetFailures)
+        {
+            if (resetFailures)
+            {
+                FailureCount = 0;
+                FullResetVersion++;
+            }
+
             activeCheckpoint = null;
             if (shadowSwitch != null)
                 shadowSwitch.ResetSwitch();
@@ -312,6 +325,8 @@ namespace ShadowShift
 
         internal void RestartAfterFailure()
         {
+            FailureCount++;
+
             if (CanRetryAtLamp)
             {
                 nextSpotlight.ResetPosition();
@@ -325,7 +340,7 @@ namespace ShadowShift
                 return;
             }
 
-            RestartLevel();
+            RestartLevelInternal(false);
         }
 
         private void ResetPlayerAt(Transform point)

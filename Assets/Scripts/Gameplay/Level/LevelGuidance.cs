@@ -4,6 +4,13 @@ using UnityEngine.UI;
 
 namespace ShadowShift
 {
+    public enum CalloutRevealRule
+    {
+        Always,
+        ReachedX,
+        AfterFirstFailure
+    }
+
     public enum CalloutRule
     {
         MovedRight,
@@ -11,7 +18,9 @@ namespace ShadowShift
         AimedLight,
         EnteredShadow,
         DraggedLamp,
-        ReturnedToPhysical
+        ReturnedToPhysical,
+        MovedHorizontally,
+        OperatedLamp
     }
 
     [Serializable]
@@ -21,6 +30,8 @@ namespace ShadowShift
         public Vector3 worldPosition;
         public CalloutRule dismissRule;
         public float thresholdX;
+        public CalloutRevealRule revealRule;
+        public float revealThresholdX;
     }
 
     [DisallowMultipleComponent]
@@ -48,16 +59,33 @@ namespace ShadowShift
         [SerializeField] private WorldCallout[] callouts = Array.Empty<WorldCallout>();
 
         private bool[] calloutCompleted;
+        private bool[] calloutRevealed;
         private float initialSpotlightX;
         private float initialSpotlightAngle;
         private Vector2 initialPlayerPosition;
         private bool recordedInitialPose;
+        private int observedResetVersion = -1;
         private string lastBadgeText = string.Empty;
         private Color lastBadgeColor;
 
         private void Start()
         {
-            calloutCompleted = new bool[callouts != null ? callouts.Length : 0];
+            int count = callouts != null ? callouts.Length : 0;
+            calloutCompleted = new bool[count];
+            calloutRevealed = new bool[count];
+            for (int i = 0; i < count; i++)
+            {
+                WorldCallout callout = callouts[i];
+                bool startVisible = callout.revealRule == CalloutRevealRule.Always;
+                calloutRevealed[i] = startVisible;
+                if (callout.group != null)
+                {
+                    callout.group.alpha = startVisible ? 1f : 0f;
+                    callout.group.gameObject.SetActive(startVisible);
+                }
+            }
+
+            observedResetVersion = level != null ? level.FullResetVersion : -1;
             CaptureInitialState();
         }
 
@@ -91,16 +119,23 @@ namespace ShadowShift
 
         private void DetectFullReset()
         {
-            if (calloutCompleted == null || calloutCompleted.Length == 0)
+            if (calloutCompleted == null || calloutCompleted.Length == 0 || level == null)
                 return;
 
-            // If the player restarted back at spawn in Physical with lamp reset, restore Level 1 callouts.
-            if (!level.IsShadow
-                && Vector2.Distance(player.FootPosition, initialPlayerPosition) < 0.35f
-                && Mathf.Abs(level.PrimarySpotlightPosition.x - initialSpotlightX) < 0.1f)
+            if (level.FullResetVersion == observedResetVersion)
+                return;
+
+            observedResetVersion = level.FullResetVersion;
+            CaptureInitialState();
+            for (int i = 0; i < calloutCompleted.Length; i++)
             {
-                for (int i = 0; i < calloutCompleted.Length; i++)
-                    calloutCompleted[i] = false;
+                calloutCompleted[i] = false;
+                calloutRevealed[i] = callouts[i].revealRule == CalloutRevealRule.Always;
+                if (callouts[i].group != null && !calloutRevealed[i])
+                {
+                    callouts[i].group.alpha = 0f;
+                    callouts[i].group.gameObject.SetActive(false);
+                }
             }
         }
 
@@ -217,17 +252,31 @@ namespace ShadowShift
                 if (callout.group == null)
                     continue;
 
-                if (!calloutCompleted[i] && playing && EvaluateDismiss(callout, foot))
+                if (playing && !calloutRevealed[i] && EvaluateReveal(callout, foot))
+                    calloutRevealed[i] = true;
+
+                if (playing && calloutRevealed[i] && !calloutCompleted[i] && EvaluateDismiss(callout, foot))
                     calloutCompleted[i] = true;
 
-                float targetAlpha = playing && !calloutCompleted[i] ? 1f : 0f;
-                callout.group.alpha = Mathf.MoveTowards(callout.group.alpha, targetAlpha, Time.deltaTime * 4.5f);
+                float targetAlpha = playing && calloutRevealed[i] && !calloutCompleted[i] ? 1f : 0f;
+                callout.group.alpha = Mathf.MoveTowards(callout.group.alpha, targetAlpha, Time.deltaTime * 3.5f);
                 bool active = callout.group.alpha > 0.01f;
                 if (callout.group.gameObject.activeSelf != active)
                     callout.group.gameObject.SetActive(active);
                 if (active)
                     PositionMarker((RectTransform)callout.group.transform, callout.worldPosition);
             }
+        }
+
+        private bool EvaluateReveal(WorldCallout callout, Vector2 foot)
+        {
+            return callout.revealRule switch
+            {
+                CalloutRevealRule.Always => true,
+                CalloutRevealRule.ReachedX => foot.x >= callout.revealThresholdX,
+                CalloutRevealRule.AfterFirstFailure => level.FailureCount >= 1,
+                _ => false
+            };
         }
 
         private bool EvaluateDismiss(WorldCallout callout, Vector2 foot)
@@ -240,6 +289,9 @@ namespace ShadowShift
                 CalloutRule.EnteredShadow => level.IsShadow,
                 CalloutRule.DraggedLamp => Mathf.Abs(level.PrimarySpotlightPosition.x - initialSpotlightX) > 1.8f,
                 CalloutRule.ReturnedToPhysical => !level.IsShadow && foot.x >= callout.thresholdX,
+                CalloutRule.MovedHorizontally => Mathf.Abs(foot.x - initialPlayerPosition.x) >= callout.thresholdX,
+                CalloutRule.OperatedLamp => Mathf.Abs(level.PrimarySpotlightPosition.x - initialSpotlightX) > 1.2f
+                    || Mathf.Abs(Mathf.DeltaAngle(level.PrimarySpotlightAngle, initialSpotlightAngle)) > 8f,
                 _ => false
             };
         }
