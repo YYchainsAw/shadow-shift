@@ -73,7 +73,7 @@ namespace ShadowShift
             int count = callouts != null ? callouts.Length : 0;
             calloutCompleted = new bool[count];
             calloutRevealed = new bool[count];
-            bool delayForIntro = level != null && (level.IsIntroActive || level.GetComponent<StageIntroController>() != null);
+            bool delayForIntro = level != null && (level.IsTransitionActive || level.GetComponent<StageIntroController>() != null);
             for (int i = 0; i < count; i++)
             {
                 WorldCallout callout = callouts[i];
@@ -99,7 +99,7 @@ namespace ShadowShift
             if (!recordedInitialPose)
                 CaptureInitialState();
 
-            bool playing = level.StateMachine.CurrentState == level.PlayingState && !level.IsIntroActive;
+            bool playing = level.StateMachine.CurrentState == level.PlayingState && !level.IsTransitionActive;
             bool paused = level.StateMachine.CurrentState == level.PausedState;
             DetectFullReset();
 

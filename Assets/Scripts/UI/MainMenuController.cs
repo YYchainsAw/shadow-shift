@@ -103,12 +103,6 @@ namespace ShadowShift
         public void OpenLevel3() => OpenLevel(Level3Scene, 3);
         public void OpenLevel4() => OpenLevel(Level4Scene, 4);
 
-        public void OpenStudioDemo()
-        {
-            string target = Application.CanStreamedLevelBeLoaded(Level1Scene) ? Level1Scene : Level4Scene;
-            OpenLevel(target, 1);
-        }
-
         private void OpenLevel(string scenePath, int levelNumber)
         {
             if (activePage != levelSelect || destination != null || loadingLevel)

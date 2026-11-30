@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace ShadowShift
 {
-    public sealed class StudioDemoMenu : MonoBehaviour
+    public sealed class LevelMenu : MonoBehaviour
     {
         private const string MainMenuScene = "Assets/Scenes/MainMenu.unity";
 
@@ -19,7 +19,7 @@ namespace ShadowShift
         [SerializeField] private MainMenuButton restartButton;
         [SerializeField] private MainMenuButton mainMenuButton;
         [SerializeField] private Text restartLabel;
-        [SerializeField] private string levelLabel = "Studio Demo";
+        [SerializeField] private string levelLabel = "Stage";
         [SerializeField, Tooltip("Optional scene path loaded by the Next Level button after completion.")]
         private string nextLevelScene;
 
@@ -102,7 +102,7 @@ namespace ShadowShift
 
             if (!Application.CanStreamedLevelBeLoaded(MainMenuScene))
             {
-                Debug.LogError("Add MainMenu to the build scene list before returning from Studio Demo.", this);
+                Debug.LogError("Add MainMenu to the build scene list before returning to the main menu.", this);
                 return;
             }
 

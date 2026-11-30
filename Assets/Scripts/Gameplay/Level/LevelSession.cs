@@ -79,7 +79,7 @@ namespace ShadowShift
         internal float? ShadowTimeRemaining => form != null && form.IsOutsideLight ? form.TimeRemaining : null;
         internal ShiftRejection ActiveShiftRejection => shiftRejectionTimeRemaining > 0f ? shiftRejection : ShiftRejection.None;
         internal bool PausePressed => Keyboard.current?.escapeKey.wasPressedThisFrame == true;
-        internal bool IsIntroActive => introController != null && introController.IsBusy;
+        internal bool IsTransitionActive => introController != null && introController.IsBusy;
         internal Camera ViewCamera => viewCamera;
         internal SpotlightRail PrimarySpotlight => spotlight;
         internal SpotlightRail ActiveSpotlight => ControlsNextSpotlight ? nextSpotlight : spotlight;
@@ -104,7 +104,7 @@ namespace ShadowShift
 
         private void Update()
         {
-            if (IsIntroActive)
+            if (IsTransitionActive)
             {
                 character.StopSteering();
                 return;
