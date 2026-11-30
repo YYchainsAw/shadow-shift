@@ -163,7 +163,6 @@ namespace ShadowShift
 
             if (changingQuit)
             {
-                // Keep the home menu visible behind the confirmation while its input is disabled.
                 quit.alpha = Mathf.SmoothStep(0f, 1f, progress);
             }
             else

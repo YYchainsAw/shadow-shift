@@ -103,7 +103,6 @@ namespace ShadowShift
             while (!operation.isDone)
                 yield return null;
 
-            // Wait one frame so the incoming scene's StageIntroController renders its dark veil underneath.
             yield return null;
 
             incomingFromDarkHold = false;

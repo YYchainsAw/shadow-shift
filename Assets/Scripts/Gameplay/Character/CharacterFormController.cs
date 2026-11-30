@@ -48,7 +48,6 @@ namespace ShadowShift
 
         public ShiftRejection TryShift(bool isLit)
         {
-            // Script-moved colliders must be current before an actual form change.
             Physics2D.SyncTransforms();
             ShiftRejection rejection = CheckShift(isLit);
             if (rejection != ShiftRejection.None)
@@ -79,7 +78,6 @@ namespace ShadowShift
         {
             foreach (FormObstacle obstacle in obstacles)
             {
-                // Both forms use the same collider. Shared blockers already constrain the current pose.
                 if (!IsActiveObstacle(obstacle) || !obstacle.Blocks(shadow) || obstacle.Blocks(IsShadow))
                     continue;
 

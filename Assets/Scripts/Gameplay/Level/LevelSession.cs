@@ -162,7 +162,6 @@ namespace ShadowShift
                     PlaySound(shiftSound, 0.75f);
             }
 
-            // Computed once per frame for the prompt instead of on every read.
             canShift = form.CheckShift(form.IsShadow || isLit) == ShiftRejection.None;
 
             bool expired = form.UpdateStability(isLit, Time.deltaTime);

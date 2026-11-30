@@ -51,7 +51,6 @@ namespace ShadowShift
             float minimumFootY = intactCollider.bounds.max.y - SurfaceTolerance;
             Collider2D characterCollider = character.Collider;
 
-            // Discrete physics can report the contact one step after the feet cross the surface.
             if (descendingCharacter == characterCollider)
                 minimumFootY += verticalSpeed * Time.fixedDeltaTime;
 
@@ -86,7 +85,6 @@ namespace ShadowShift
 
             for (int index = 0; index < collision.contactCount; index++)
             {
-                // The normal on the incoming character points down when its feet hit the top.
                 if (collision.GetContact(index).normal.y <= -TopContactNormal)
                 {
                     landedHard = true;

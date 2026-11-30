@@ -19,7 +19,6 @@ namespace ShadowShift
             if (StateMachine.CurrentState != this)
                 return;
 
-            // Coyote time: a jump pressed shortly after walking off a ledge still starts.
             if (Character.JumpRequested && Character.CanCoyoteJump)
             {
                 StateMachine.ChangeState(Character.JumpState);

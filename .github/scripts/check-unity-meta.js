@@ -1,4 +1,3 @@
-// Check changed Unity assets against the files tracked in the PR merge commit.
 const { execFileSync } = require('node:child_process');
 
 const base = process.argv[2];

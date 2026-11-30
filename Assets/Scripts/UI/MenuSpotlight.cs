@@ -82,7 +82,6 @@ namespace ShadowShift
             float opening = Mathf.Lerp(0.26f, 0.29f, progress);
             int firstVertex = mesh.currentVertCount;
 
-            // Step across each cross-section from the clear outer edge to the visible core.
             for (int row = 0; row < 3; row++)
             {
                 float travel = row == 0 ? 0f : row == 1 ? falloffStart : 1f;

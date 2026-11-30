@@ -83,7 +83,6 @@ namespace ShadowShift
 
         public void RequestJump()
         {
-            // Buffered: the press is kept briefly so a jump just before landing still starts.
             if (SimulationEnabled)
                 jumpBufferRemaining = Mathf.Max(jumpBufferTime, Time.fixedDeltaTime);
         }
@@ -126,7 +125,7 @@ namespace ShadowShift
                 return;
 
             isShadow = shadow;
-            InvalidateGroundCache(); // Collision rules differ per form.
+            InvalidateGroundCache();
             if (StateMachine.CurrentState == FallState)
                 FallState.ApplyFormPhysics();
         }
@@ -176,7 +175,6 @@ namespace ShadowShift
                     Body.linearVelocityY = verticalSpeed;
                 }
 
-                // Limit this physics step's gravity so it does not push the Shadow past its fall speed.
                 float gravityStep = -Physics2D.gravity.y * Time.fixedDeltaTime;
                 if (gravityStep > 0f)
                     gravity = Mathf.Min(gravity, (verticalSpeed + shadowMaxFallSpeed) / gravityStep);
@@ -212,7 +210,6 @@ namespace ShadowShift
             if (Body.linearVelocityY > 0.05f)
                 return false;
 
-            // The pose only changes when physics steps, so reuse the cast within one phase of a step.
             float stepTime = Time.fixedTime;
             bool inFixedStep = Time.inFixedTimeStep;
             if (groundCacheValid && groundCacheTime == stepTime && groundCacheInFixedStep == inFixedStep)
@@ -225,7 +222,6 @@ namespace ShadowShift
             return groundCacheResult;
         }
 
-        /// <summary>Call after anything that changes the ground under the character outside physics.</summary>
         internal void InvalidateGroundCache()
         {
             groundCacheValid = false;
@@ -233,7 +229,6 @@ namespace ShadowShift
 
         private bool CastForGround()
         {
-            // Query the current pose after a restart or a form's collision change.
             int count = bodyCollider.Cast(Vector2.down, groundFilter, groundHits, GroundDistance);
             float footY = FootPosition.y;
             for (int index = 0; index < count; index++)

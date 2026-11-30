@@ -76,14 +76,12 @@ namespace ShadowShift
 
         protected override void DoStateTransition(SelectionState state, bool instant)
         {
-            // Keep logical selection for keyboard navigation while hiding a pointer focus after exit.
             if (state == SelectionState.Highlighted ||
                 (pointerFocus && !pointerInside && (state == SelectionState.Selected || state == SelectionState.Pressed)))
                 state = SelectionState.Normal;
             else if (pointerFocus && state == SelectionState.Selected)
                 state = SelectionState.Highlighted;
 
-            // Clear the old highlight before the next one starts fading in.
             base.DoStateTransition(state, instant || state == SelectionState.Normal);
         }
 

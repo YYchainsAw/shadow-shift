@@ -148,7 +148,6 @@ namespace ShadowShift
                 || !TryProjectPointer(pointerScreenPosition, out Vector2 currentWorld))
                 return;
 
-            // Clamp each delta so moving back from an end stop works immediately.
             Vector3 position = WorldPosition;
             position.x = Mathf.Clamp(position.x + currentWorld.x - previousWorld.x, minX, maxX);
             transform.position = position;
@@ -192,7 +191,6 @@ namespace ShadowShift
                 return true;
 
             Vector2 ray = new Vector2(local.x / depth, -1f);
-            // A player's feet may overlap the face of the platform they are standing on.
             float contactDepth = SurfaceContactTolerance * depth / Vector2.Distance(worldPosition, originPosition);
             return FindNearestEdge(ray, depth - contactDepth) == 0;
         }
@@ -230,7 +228,6 @@ namespace ShadowShift
 
         private bool CollectBeamEdges()
         {
-            // Reuse the edges while the lamp pose and the set of active occluders are unchanged.
             Matrix4x4 worldToBeam = BeamOrigin.worldToLocalMatrix;
             int occluderMask = GetActiveOccluderMask();
             if (edgesCached && occluderMask >= 0 && occluderMask == cachedOccluderMask && worldToBeam == cachedWorldToBeam)
@@ -247,7 +244,7 @@ namespace ShadowShift
         private int GetActiveOccluderMask()
         {
             if (beamOccluders.Length > 31)
-                return -1; // Too many to track; rebuild every time.
+                return -1;
 
             int mask = 0;
             for (int index = 0; index < beamOccluders.Length; index++)
@@ -300,7 +297,7 @@ namespace ShadowShift
                 AddFacingEdge(topRight, topLeft, winding);
                 AddFacingEdge(topLeft, bottomLeft, winding);
                 if (beamEdges.Count == previousCount)
-                    return false; // The source is inside or touching this box.
+                    return false;
             }
 
             return true;
@@ -341,7 +338,7 @@ namespace ShadowShift
         {
             bool edgesValid = CollectBeamEdges();
             if (meshVersion == edgesVersion)
-                return; // Nothing changed since the last rebuild.
+                return;
 
             meshVersion = edgesVersion;
             beamMesh.Clear();
@@ -358,7 +355,6 @@ namespace ShadowShift
             beamBreaks.Add(beamSlope);
             beamVertices.Add(Vector3.zero);
 
-            // The nearest edge can change only where an edge starts, ends or crosses another.
             for (int index = 1; index < beamEdges.Count; index++)
             {
                 BeamEdge edge = beamEdges[index];
