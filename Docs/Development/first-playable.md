@@ -98,15 +98,15 @@ Instead of a top-left text box, guidance is diegetic:
 
 ### Sound effects
 
-The Studio Demo uses the following Kenney clips under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) plus SoundDino assets (`serene-slumber_91056`, `button-click-short-ringing-close-dry`, `notification-sound`). The project copies retain the original audio with filenames based on their in-game cues.
+The release stages use the following Kenney clips under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) plus SoundDino assets. Project copies in `Assets/Audio/Studio/` use clean cue-based names paired below with their original source filenames.
 
-| Cue | Original file | Source |
-| --- | --- | --- |
-| Shift | `maximize_003.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
-| Cracked floor breaks | `impactMining_002.ogg` | [Impact Sounds](https://kenney.nl/assets/impact-sounds) |
-| Battery fully charged | `confirmation_004.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
-| Control switches to lamp 2 | `toggle_001.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
-| Room complete | `Pizzicato jingles/jingles_PIZZI02.ogg` | [Music Jingles](https://kenney.nl/assets/music-jingles) |
-| BGM (loop with fade-out) | `serene-slumber_91056.mp3` | [SoundDino](https://sounddino.com/) |
-| Menu hover & floor switch | `button-click-short-ringing-close-dry.mp3` | [SoundDino](https://sounddino.com/) |
-| Menu click | `notification-sound.mp3` | [SoundDino](https://sounddino.com/) |
+| Cue | Project file | Original source file | Source |
+| --- | --- | --- | --- |
+| Shift | `Shift.ogg` | `maximize_003.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| Cracked floor breaks | `FloorBreak.ogg` | `impactMining_002.ogg` | [Impact Sounds](https://kenney.nl/assets/impact-sounds) |
+| Battery fully charged | `BatteryReady.ogg` | `confirmation_004.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| Lamp switch & relay handoff | `LampHandoff.ogg` | `toggle_001.ogg` | [Interface Sounds](https://kenney.nl/assets/interface-sounds) |
+| Room complete | `RoomComplete.ogg` | `Pizzicato jingles/jingles_PIZZI02.ogg` | [Music Jingles](https://kenney.nl/assets/music-jingles) |
+| BGM (loop with fade-out) | `StudioTheme.mp3` | `serene-slumber_91056.mp3` | [SoundDino](https://sounddino.com/) |
+| Menu hover & floor switch | `ButtonHover.mp3` | `button-click-short-ringing-close-dry.mp3` | [SoundDino](https://sounddino.com/) |
+| Menu click | `ButtonClick.mp3` | `notification-sound.mp3` | [SoundDino](https://sounddino.com/) |

@@ -27,6 +27,7 @@ Trapped on the dark soundstage of an abandoned film studio, you control **both t
 - **Shift Your Form (`Left Shift`)** — Step into the beam to become **Shadow**, passing through solid blue barriers and riding illuminated updrafts with a slow, weightless descent. Shift back to **Physical** to pass violet shadow barriers, press heavy floor switches, and smash through cracked floors from high above.
 - **Shift the Light (`Mouse`)** — Slide the studio lamp along its rail and rotate its beam in real time while moving and jumping. Solid studio structures cast real shadows that block illumination—and if your Shadow leaves the beam, you only have a brief stability window before fading out.
 - **Diegetic Guidance** — Permanent circuit conduits connect every switch and battery to what it powers, lighting up with traveling pulses when activated, paired with clean overhead status cues instead of walls of text.
+- **Theatrical Stage Lighting Transitions** — Each stage opens in darkness, snaps on the overhead spotlight first, and fades up the surrounding studio; menu-to-stage and inter-stage transitions fade outside the cone before switching off the lamp for a beat into the next room.
 
 ### Theme Interpretation — SHIFT
 
@@ -86,4 +87,5 @@ You can also open [`Level01.unity`](Assets/Scenes/Level01.unity), [`Level02.unit
 
 - **Design, Programming & Art:** [YYchainsAw](https://github.com/YYchainsAw)
 - **Audio & Sound Effects:** [Kenney](https://kenney.nl) (*Interface Sounds*, *Impact Sounds*, *Music Jingles*) under [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) and [SoundDino](https://sounddino.com/) (*BGM*, *UI*, *Switch*)
+- **Font:** [Fredoka](https://fonts.google.com/specimen/Fredoka) (*Fredoka SemiBold*) under [SIL Open Font License 1.1](Assets/Fonts/OFL.txt)
 - **Source Code License:** Released under the [MIT License](LICENSE)
